@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+		"layout": { "contentSize": "760px", "wideSize": "1200px" },
+		"color": {
+			"palette": [
+				{ "slug": "ink", "color": "#16232E", "name": "Ink" },
+				{ "slug": "primary", "color": "#0F6E6B", "name": "Deep Teal" },
+				{ "slug": "primary-dark", "color": "#0A4E4C", "name": "Deep Teal Dark" },
+				{ "slug": "accent", "color": "#E8A13D", "name": "Warm Sand" },
+				{ "slug": "mist", "color": "#F4F1EA", "name": "Mist" },
+				{ "slug": "surface", "color": "#FFFFFF", "name": "Surface" },
+				{ "slug": "muted", "color": "#5B6B76", "name": "Muted" }
+			]
+		},
+		"typography": {
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "display",
+					"name": "Display Serif",
+					"fontFamily": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
+				},
+				{
+					"slug": "body",
+					"name": "System Sans",
+					"fontFamily": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "size": "0.875rem", "name": "Small" },
+				{ "slug": "medium", "size": "1rem", "name": "Medium" },
+				{ "slug": "large", "size": "1.375rem", "name": "Large" },
+				{ "slug": "x-large", "size": "2rem", "name": "Extra Large" },
+				{ "slug": "xx-large", "size": "clamp(2.2rem, 5vw, 3.4rem)", "name": "Display" }
+			]
+		},
+		"spacing": {
+			"units": ["px", "rem", "%", "vw"],
+			"spacingSizes": [
+				{ "slug": "20", "size": "0.5rem", "name": "XS" },
+				{ "slug": "30", "size": "1rem", "name": "S" },
+				{ "slug": "40", "size": "1.75rem", "name": "M" },
+				{ "slug": "50", "size": "3rem", "name": "L" },
+				{ "slug": "60", "size": "5rem", "name": "XL" }
+			]
+		}
+	},
+	"styles": {
+		"color": { "background": "var(--wp--preset--color--surface)", "text": "var(--wp--preset--color--ink)" },
+		"typography": { "fontFamily": "var(--wp--preset--font-family--body)", "lineHeight": "1.65" },
+		"elements": {
+			"heading": { "typography": { "fontFamily": "var(--wp--preset--font-family--display)", "lineHeight": "1.2" } },
+			"link": { "color": { "text": "var(--wp--preset--color--primary)" } }
+		}
+	}
+}

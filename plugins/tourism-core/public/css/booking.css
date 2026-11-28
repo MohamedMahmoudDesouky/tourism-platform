@@ -1,0 +1,11 @@
+/* Functional baseline only. Visual design belongs to the theme. */
+.ts-form .ts-field { display: block; margin: 0 0 1em; }
+.ts-form .ts-label { display: block; margin-bottom: .35em; font-weight: 600; }
+.ts-form .ts-input, .ts-form .ts-textarea, .ts-form .ts-select { width: 100%; box-sizing: border-box; padding: .6em; }
+.ts-form__row { display: flex; flex-wrap: wrap; gap: 1em; }
+.ts-form__row .ts-field { flex: 1 1 180px; }
+.ts-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.ts-notice { padding: .8em 1em; margin: 0 0 1em; border-left: 4px solid; }
+.ts-notice--success { border-color: #1a7f37; background: #ecf8ef; }
+.ts-notice--error { border-color: #b3261e; background: #fdeceb; }
+.ts-quote { font-weight: 600; min-height: 1.4em; }

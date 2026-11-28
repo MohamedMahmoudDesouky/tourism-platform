@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<ruleset name="TourismCore">
+    <description>WordPress coding standards for the Tourism Core plugin.</description>
+    <file>tourism-core.php</file>
+    <file>uninstall.php</file>
+    <file>includes</file>
+    <exclude-pattern>vendor/*</exclude-pattern>
+    <exclude-pattern>tests/*</exclude-pattern>
+
+    <rule ref="WordPress-Extra">
+        <!-- PSR-4 class file names intentionally differ from WP core conventions. -->
+        <exclude name="WordPress.Files.FileName"/>
+    </rule>
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array" value="tourism-core"/>
+        </properties>
+    </rule>
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array" value="tourism_core,TourismCore"/>
+        </properties>
+    </rule>
+    <config name="minimum_wp_version" value="6.5"/>
+</ruleset>

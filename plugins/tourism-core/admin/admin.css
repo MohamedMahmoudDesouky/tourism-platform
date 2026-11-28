@@ -1,0 +1,10 @@
+.tourism-field { margin-bottom: 1em; }
+.tourism-field label { display: block; margin-bottom: 4px; }
+.tourism-field .description { display: block; color: #646970; margin-top: 4px; }
+.tourism-gallery-preview img { width: 60px; height: 60px; object-fit: cover; margin: 4px 4px 0 0; border-radius: 4px; }
+.tourism-status { display: inline-block; padding: 2px 10px; border-radius: 12px; background: #f0f0f1; font-size: 12px; font-weight: 600; }
+.tourism-status--pending { background: #fcf9e8; color: #8a6d00; }
+.tourism-status--pending_payment { background: #fef0e6; color: #9a4b00; }
+.tourism-status--confirmed { background: #ecf8ef; color: #1a7f37; }
+.tourism-status--cancelled, .tourism-status--rejected { background: #fdeceb; color: #b3261e; }
+.tourism-status--completed { background: #e8f0fe; color: #1a4f9c; }

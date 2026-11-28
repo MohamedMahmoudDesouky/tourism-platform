@@ -1,0 +1,13 @@
+/*
+Theme Name:  Travel Starter
+Theme URI:   https://example.com/travel-starter
+Author:      Tourism Platform
+Description: Premium reusable tourism theme. Presentation only — all business logic lives in the Tourism Core plugin.
+Version:     1.0.0
+Requires at least: 6.5
+Requires PHP: 8.2
+License:     GNU General Public License v2 or later
+Text Domain: travel-starter
+Tags:        travel, tourism, custom-colors, custom-logo, block-styles, wide-blocks
+*/
+/* Styles are enqueued from assets/css/main.css for cache-busting via filemtime. */

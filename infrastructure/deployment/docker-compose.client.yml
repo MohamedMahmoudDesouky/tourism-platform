@@ -1,0 +1,55 @@
+# Per-client production stack. Copy to /srv/clients/<client>/ with its own .env.
+# One isolated WordPress + MariaDB per client. No published ports — the shared
+# reverse proxy reaches containers over the external "proxy" network.
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?required}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?required}
+    volumes:
+      - db_data:/var/lib/mysql
+    mem_limit: 512m
+    cpus: "0.75"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  wordpress:
+    image: wordpress:php8.2-apache   # Pin an exact version tag for production.
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_TABLE_PREFIX: ${DB_PREFIX:-wp_}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_DEBUG', false);
+        define('DISALLOW_FILE_EDIT', true);
+        define('FORCE_SSL_ADMIN', true);
+        define('WP_AUTO_UPDATE_CORE', 'minor');
+        if (isset($$_SERVER['HTTP_X_FORWARDED_PROTO']) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') { $$_SERVER['HTTPS'] = 'on'; }
+    volumes:
+      - wp_data:/var/www/html
+      - ./themes/travel-starter:/var/www/html/wp-content/themes/travel-starter:ro
+      - ./plugins/tourism-core:/var/www/html/wp-content/plugins/tourism-core:ro
+    mem_limit: 512m
+    cpus: "1.0"
+    networks: [default, proxy]
+
+volumes:
+  db_data:
+  wp_data:
+
+networks:
+  proxy:
+    external: true
